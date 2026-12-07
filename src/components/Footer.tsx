@@ -121,6 +121,11 @@ export default function Footer() {
               : "Areas we serve: BIM & engineering from Nagpur, Vidarbha to India, USA, UK, UAE, Saudi Arabia, Qatar, Europe and Australia."}
           </p>
           <p className="text-xs text-muted-foreground">
+            <Link to="/privacy-policy" className="hover:text-primary transition-colors underline underline-offset-2">
+              Privacy Policy
+            </Link>
+          </p>
+          <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Wasi Infratech Engineering & Construction. {t("footer.rights")}
           </p>
         </div>

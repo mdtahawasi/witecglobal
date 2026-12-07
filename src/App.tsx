@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-route
 import { AnimatePresence, motion } from "framer-motion";
 import { ScrollToTop } from "./components/ScrollToTop";
 import NotFound from "./pages/NotFound";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import DivisionRoute from "./routes/DivisionRoute";
 import {
   BimHome, BimAbout, BimServices, BimProjects, BimTechnology,
@@ -41,6 +42,7 @@ function AnimatedRoutes() {
           <Route path="/contact" element={<DivisionRoute bim={<BimContact />} construction={<ConstructionContact />} />} />
           <Route path="/bim-insights" element={<DivisionRoute bim={<BimInsightsPage />} construction={<Navigate to="/" replace />} />} />
           <Route path="/technology" element={<DivisionRoute bim={<BimTechnology />} construction={<ConstructionTechnology />} />} />
+          <Route path="/privacy-policy" element={<DivisionRoute bim={<PrivacyPolicy />} construction={<PrivacyPolicy />} />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
