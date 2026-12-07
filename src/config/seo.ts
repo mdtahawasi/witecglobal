@@ -10,6 +10,7 @@ export const PAGE_SEO: Record<"bim" | "construction", Record<string, PageMeta>> 
     "/bim-insights": { title: "BIM Insights | India & Global AEC Engineering — WITEC", description: "Read BIM adoption, market and digital engineering insights from WITEC in Nagpur, India, covering global AEC trends and BIM outsourcing workflows.", label: "BIM Insights" },
     "/careers": { title: "BIM Careers Nagpur | AEC Engineering India — WITEC", description: "Explore BIM and AEC engineering careers with WITEC in Nagpur, India, including multidisciplinary modeling, coordination and digital project delivery.", label: "Careers" },
     "/contact": { title: "Contact WITEC | Nagpur BIM Outsourcing & Engineering", description: "Discuss BIM outsourcing and AEC engineering with WITEC’s Nagpur, Vidarbha, India team: architectural, structural and MEP modeling for global projects.", label: "Contact" },
+    "/privacy-policy": { title: "Privacy Policy | WITEC", description: "How WITEC (Wasi Infratech Engineering & Construction) collects, uses and protects personal information shared through witecglobal.com contact and careers forms.", label: "Privacy Policy" },
   },
   construction: {
     "/": { title: "Construction Company in Nagpur | WITEC Construction", description: "Explore WITEC Construction in Nagpur: civil engineering, RCC structures, site work and turnkey residential, commercial and industrial construction.", label: "Construction" },
@@ -19,5 +20,6 @@ export const PAGE_SEO: Record<"bim" | "construction", Record<string, PageMeta>> 
     "/technology": { title: "Construction Technology & Site Safety Nagpur | WITEC", description: "Explore WITEC’s Nagpur construction technology, equipment, site safety, environmental protection and project completion methods for civil works.", label: "Technology" },
     "/careers": { title: "Construction Careers Nagpur | WITEC Construction", description: "Explore WITEC Construction careers in Nagpur. Civil engineering and construction opportunities will be announced when positions become available.", label: "Careers" },
     "/contact": { title: "Contact WITEC Construction | Nagpur Building Enquiries", description: "Discuss Nagpur construction with WITEC: civil works, site development, structural design, MEP and turnkey residential or commercial building projects.", label: "Contact" },
+    "/privacy-policy": { title: "Privacy Policy | WITEC", description: "How WITEC (Wasi Infratech Engineering & Construction) collects, uses and protects personal information shared through witecglobal.com contact and careers forms.", label: "Privacy Policy" },
   },
 };
