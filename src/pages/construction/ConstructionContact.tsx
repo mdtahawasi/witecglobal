@@ -74,6 +74,7 @@ export default function ConstructionContact() {
                 onChange={(e) => setForm({ ...form, service: e.target.value })}>
                 <option value="">Select Service Required</option>
                 {wcContactServices.map((s) => <option key={s}>{s}</option>)}
+                <option value="Request a Quotation">Request a Quotation</option>
               </select>
               <textarea placeholder="Tell us about your project..." rows={4} required className={`${field} resize-none`}
                 value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />

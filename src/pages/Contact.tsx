@@ -187,6 +187,7 @@ export default function ContactPage() {
                     <option value="both">Both Divisions</option>
                     <option value="consulting">{t("contact.consulting")}</option>
                     <option value="partnership">{t("contact.partnership")}</option>
+                    <option value="quotation">Request a Quotation</option>
                     <option value="careers">{t("contact.careerApp")}</option>
                     <option value="other">{t("contact.other")}</option>
                   </select>
