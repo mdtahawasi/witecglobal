@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Add social-sharing image tags only from an existing suitable public hero/brand image — blocked: public contains only a generic placeholder and a 32×17 favicon; index.html left unchanged
+- [ ] Google Calendar booking on both Contact pages — awaiting plan approval and an authorized Google Calendar connection
+
 - [x] Complete Construction reveals and visible-on-load homepage counters
 - [x] Fix dark-text contrast, balance the BIM Services hero and verify Construction amber accents
 - [x] Add sticky-header section tracking and repair project-filter/hover interactions
