@@ -527,9 +527,9 @@ function ConstructionInsightsPage() {
             <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold tracking-widest uppercase text-primary bg-primary/10 border border-primary/20 mb-4">
               {d.hero.label}
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground leading-tight max-w-4xl">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-foreground leading-tight max-w-4xl">
               {d.hero.title} <span className="text-gradient">{d.hero.highlight}</span>
-            </h1>
+            </h2>
             <p className="mt-6 text-lg text-muted-foreground max-w-2xl leading-relaxed">{d.hero.desc}</p>
           </motion.div>
         </div>
