@@ -1,4 +1,5 @@
-import Lottie from "lottie-react";
+import { useEffect, useRef, useState } from "react";
+import type { AnimationItem } from "lottie-web";
 
 /** Minimal hand-authored Lottie: a dot easing down inside a mouse outline. */
 const scrollAnim = {
@@ -86,9 +87,58 @@ const scrollAnim = {
 };
 
 export default function ScrollDownLottie({ className = "" }: { className?: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    let disposed = false;
+    let animation: AnimationItem | undefined;
+    const fail = () => {
+      if (!disposed) {
+        setReady(false);
+        animation?.hide();
+      }
+    };
+
+    // The preview's CommonJS wrapper exposes the player on its default object.
+    // Use the underlying player rather than rendering that object as a component.
+    void import("lottie-react").then((module) => {
+      if (disposed || !containerRef.current) return;
+      const wrapped = module.default as unknown as { LottiePlayer?: typeof module.LottiePlayer };
+      const player = module.LottiePlayer ?? wrapped?.LottiePlayer;
+      if (typeof player?.loadAnimation !== "function") return;
+      animation = player.loadAnimation({
+        container: containerRef.current,
+        renderer: "svg",
+        animationData: structuredClone(scrollAnim),
+        loop: true,
+        autoplay: true,
+      });
+      animation.addEventListener("DOMLoaded", () => {
+        if (!disposed) setReady(true);
+      });
+      animation.addEventListener("data_failed", fail);
+      animation.addEventListener("error", fail);
+      if (animation.isLoaded) setReady(true);
+    }).catch(fail);
+
+    return () => {
+      disposed = true;
+      animation?.destroy();
+    };
+  }, []);
+
   return (
     <div className={`flex flex-col items-center gap-2 pointer-events-none ${className}`} aria-hidden="true">
-      <Lottie animationData={scrollAnim} loop autoplay style={{ width: 44, height: 74 }} />
+      <div className="relative" style={{ width: 44, height: 74 }}>
+        {!ready && (
+          <svg width="44" height="74" viewBox="0 0 120 200">
+            <rect x="32" y="42" width="56" height="96" rx="28" fill="none" stroke="#00f5d4" strokeWidth="4" opacity="0.7" />
+            <circle cx="60" cy="60" r="6" fill="#00f5d4" />
+          </svg>
+        )}
+        <div ref={containerRef} className="absolute inset-0" />
+      </div>
       <span className="text-[10px] tracking-[0.3em] uppercase text-primary/70 font-display">Scroll</span>
     </div>
   );
