@@ -12,12 +12,12 @@ import {
 import Layout from "@/components/Layout";
 import SectionHeading from "@/components/SectionHeading";
 import AnimatedCounter from "@/components/AnimatedCounter";
-import SoftwareShowcase from "@/components/SoftwareShowcase";
 import BIMDimensionsSection from "@/components/BIMDimensionsSection";
 import BIMLayerViewer from "@/components/BIMLayerViewer";
 import ISCodeComplianceSection from "@/components/ISCodeComplianceSection";
 import Hero3D from "@/components/three/Hero3D";
 import ScrollDownLottie from "@/components/ScrollDownLottie";
+const SoftwareShowcase = lazy(() => import("@/components/SoftwareShowcase"));
 const ParticleField = lazy(() => import("@/components/three/ParticleField"));
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useDivision } from "@/contexts/DivisionContext";
@@ -173,7 +173,7 @@ export default function HomePage() {
             <img srcSet={heroImageSrcSet(heroSlides[heroIndex].image)} sizes="100vw" width={1200} height={800}
               src={heroSlides[heroIndex].image}
               alt={heroSlides[heroIndex].sub}
-              fetchPriority="high"
+              {...{ fetchpriority: "high" }}
               loading="eager"
               decoding="async"
               data-parallax="0.25"
@@ -678,7 +678,9 @@ export default function HomePage() {
       </section>
 
       {/* ===== SOFTWARE ECOSYSTEM ===== */}
-      <SoftwareShowcase />
+      <Suspense fallback={<section className="section-padding min-h-[70vh]" aria-hidden="true"><h2 className="sr-only">Software We Master</h2></section>}>
+        <SoftwareShowcase />
+      </Suspense>
 
       {/* ===== WHY WASI ===== */}
       <section className="section-padding bg-card/30">

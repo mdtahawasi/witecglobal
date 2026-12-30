@@ -115,7 +115,7 @@ export default function ServicesPage() {
             </motion.p>
           </motion.div>
           <div className="services-hero-media relative aspect-[4/3] overflow-hidden rounded-lg">
-            <img src={imgMEPF} width={1200} height={800} fetchPriority="high" decoding="async" alt="Coordinated mechanical, electrical, plumbing and fire protection BIM systems" className="h-full w-full object-cover" />
+            <img src={imgMEPF} width={1200} height={800} {...{ fetchpriority: "high" }} decoding="async" alt="Coordinated mechanical, electrical, plumbing and fire protection BIM systems" className="h-full w-full object-cover" />
             <div aria-hidden="true" className="absolute inset-0 border border-primary/20 rounded-lg pointer-events-none" />
           </div>
         </div>

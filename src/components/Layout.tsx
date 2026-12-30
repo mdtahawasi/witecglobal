@@ -1,15 +1,16 @@
-import { ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 import Navbar from "./Navbar";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
-import AIChatWidget from "./AIChatWidget";
 import { useGlobalParallax } from "@/hooks/useGlobalParallax";
 import { Link, useLocation } from "react-router-dom";
 import { useDivision } from "@/contexts/DivisionContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import ServiceFAQ from "./ServiceFAQ";
 import { useConstructionReveals } from "@/hooks/useConstructionReveals";
+
+const AIChatWidget = lazy(() => import("./AIChatWidget"));
 
 export default function Layout({ children }: { children: ReactNode }) {
   useGlobalParallax();
@@ -33,7 +34,9 @@ export default function Layout({ children }: { children: ReactNode }) {
           </nav>
         </main>
         <Footer />
-        <AIChatWidget />
+        <Suspense fallback={null}>
+          <AIChatWidget />
+        </Suspense>
         <WhatsAppButton />
       </div>
     </MotionConfig>
