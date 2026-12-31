@@ -1,10 +1,9 @@
 import { heroImageSrcSet } from "@/lib/heroImages";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock, Send, Globe, Building2 } from "lucide-react";
 import Layout from "@/components/Layout";
 import DivisionSEO from "@/components/DivisionSEO";
-import WorldMap from "@/components/WorldMap";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useDivision } from "@/contexts/DivisionContext";
 import { constructionRegistrations } from "@/data/constructionContent";
@@ -12,6 +11,8 @@ import { fadeUp, fadeLeft, fadeRight, scaleIn, staggerContainer, staggerItem, st
 import { toast } from "sonner";
 import { submitWebsiteForm } from "@/lib/formSubmit";
 import heroConstruction from "@/assets/hero-construction-site.jpg";
+
+const WorldMap = lazy(() => import("@/components/WorldMap"));
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: "", email: "", phone: "", company: "", subject: "", message: "" });
@@ -256,7 +257,17 @@ export default function ContactPage() {
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7 }}
           >
-            <WorldMap />
+            <Suspense
+              fallback={
+                <div className="glass rounded-2xl p-4 md:p-8" aria-hidden="true">
+                  <div className="mb-3 h-4" />
+                  <div className="mx-auto aspect-[2/1] w-full max-w-6xl" />
+                  <div className="mt-6 h-4" />
+                </div>
+              }
+            >
+              <WorldMap />
+            </Suspense>
           </motion.div>
 
           <motion.div
