@@ -2,7 +2,7 @@ export const SEO_SITE = "https://witecglobal.com";
 type PageMeta = { title: string; description: string; label: string };
 export const PAGE_SEO: Record<"bim" | "construction", Record<string, PageMeta>> = {
   bim: {
-    "/": { title: "WITEC | BIM Outsourcing & Engineering in Nagpur, India", description: "BIM outsourcing and AEC engineering from Nagpur, Vidarbha, India: architectural, structural and MEP modeling for projects in India and worldwide.", label: "BIM & Engineering" },
+    "/": { title: "WITEC | BIM & Engineering Services in Nagpur, India", description: "BIM & Engineering Services and AEC engineering from Nagpur, Vidarbha, India: architectural, structural and MEP modeling for projects in India and worldwide.", label: "BIM & Engineering" },
     "/about": { title: "About WITEC | Nagpur BIM & AEC Engineering, India", description: "Discover WITEC’s Nagpur-based BIM and AEC engineering team, multidisciplinary expertise and BIM outsourcing approach for India and global projects.", label: "About" },
     "/services": { title: "BIM Services Nagpur | India BIM Outsourcing — WITEC", description: "Explore BIM outsourcing from Nagpur, Vidarbha, India: Revit modeling, structural detailing, MEP coordination, clash detection and scan-to-BIM.", label: "Services" },
     "/projects": { title: "BIM Project Portfolio | Nagpur AEC Engineering — WITEC", description: "Browse WITEC’s BIM and AEC engineering portfolio: architectural models, structural detailing and MEP coordination from India for global projects.", label: "Projects" },
