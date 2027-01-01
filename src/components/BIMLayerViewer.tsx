@@ -49,7 +49,7 @@ export default function BIMLayerViewer() {
   const levelName = (level: number) => level < 0 ? "Multi-level / foundation" : level === LEVELS ? "Roof" : level === 0 ? "Ground floor" : `Level ${String(level).padStart(2, "0")}`;
 
   return (
-    <div className="space-y-5" data-testid="bim-detail-viewer">
+    <div className="space-y-5 pr-12 sm:pr-0" data-testid="bim-detail-viewer">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <div>
           <p className="text-xs font-semibold uppercase text-primary">Multidisciplinary coordination</p>

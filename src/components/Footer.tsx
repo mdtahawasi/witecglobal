@@ -42,7 +42,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border/50 bg-card/50">
-      <div className="container mx-auto px-4 md:px-8 py-16">
+      <div className="container mx-auto px-4 pt-16 pb-[calc(8rem_+_env(safe-area-inset-bottom))] sm:pb-[calc(11rem_+_env(safe-area-inset-bottom))] md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="lg:col-span-2 space-y-4">

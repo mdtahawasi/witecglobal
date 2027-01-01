@@ -12,7 +12,7 @@ export default function WhatsAppButton() {
       transition={{ delay: 1, type: "spring", stiffness: 200, damping: 15 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}
-      className="group fixed bottom-2 right-2 z-40 sm:bottom-6 sm:right-6"
+      className="group fixed bottom-[calc(0.75rem_+_env(safe-area-inset-bottom))] right-[calc(0.5rem_+_env(safe-area-inset-right))] z-40 sm:bottom-[calc(1.5rem_+_env(safe-area-inset-bottom))] sm:right-[calc(1.5rem_+_env(safe-area-inset-right))]"
     >
       {/* Pulse ring */}
       <span className="absolute inset-0 rounded-full bg-primary/20 motion-safe:animate-ping" />

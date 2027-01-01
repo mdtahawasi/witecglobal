@@ -160,7 +160,7 @@ export default function AIChatWidget() {
         transition={{ delay: 0.6, type: "spring", stiffness: 200, damping: 15 }}
         whileHover={{ scale: 1.08, y: -3 }}
         whileTap={{ scale: 0.92 }}
-        className="group fixed bottom-16 right-2 z-50 sm:bottom-24 sm:right-6"
+        className="group fixed bottom-[calc(0.75rem_+_env(safe-area-inset-bottom)_+_3.5rem)] right-[calc(0.5rem_+_env(safe-area-inset-right))] z-50 sm:bottom-[calc(1.5rem_+_env(safe-area-inset-bottom)_+_5rem)] sm:right-[calc(1.5rem_+_env(safe-area-inset-right))]"
         aria-label="AI Chat Support"
       >
         {/* Orbiting ring */}
@@ -231,7 +231,7 @@ export default function AIChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="fixed inset-x-3 bottom-36 z-50 flex h-[min(68vh,520px)] flex-col overflow-hidden rounded-lg border border-border/60 bg-background/95 shadow-xl backdrop-blur-xl sm:inset-x-auto sm:bottom-[10.5rem] sm:right-6 sm:w-[400px]"
+            className="fixed inset-x-3 bottom-[calc(0.75rem_+_env(safe-area-inset-bottom)_+_8rem)] z-50 flex h-[min(68vh,520px)] flex-col overflow-hidden rounded-lg border border-border/60 bg-background/95 shadow-xl backdrop-blur-xl sm:inset-x-auto sm:bottom-[calc(1.5rem_+_env(safe-area-inset-bottom)_+_9.5rem)] sm:right-[calc(1.5rem_+_env(safe-area-inset-right))] sm:w-[400px]"
           >
             {/* Header */}
             <div className="relative px-5 py-4 bg-gradient-to-r from-primary to-accent text-primary-foreground overflow-hidden">
