@@ -45,7 +45,19 @@ function AnimatedRoutes() {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.25, ease: "easeInOut" }}
       >
-        <Suspense fallback={<div className="min-h-screen bg-background" aria-hidden="true" />}>
+        <Suspense
+          fallback={
+            <div
+              className="flex min-h-screen items-center justify-center bg-background"
+              role="status"
+              aria-label="Loading page"
+            >
+              <span className="text-sm font-medium text-muted-foreground motion-safe:animate-pulse">
+                Loading page…
+              </span>
+            </div>
+          }
+        >
         <Routes location={location}>
           <Route path="/" element={<DivisionRoute bim={<BimHome />} construction={<ConstructionHome />} />} />
           <Route path="/about" element={<DivisionRoute bim={<BimAbout />} construction={<ConstructionAbout />} />} />
