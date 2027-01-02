@@ -161,7 +161,9 @@ export default function AIChatWidget() {
         whileHover={{ scale: 1.08, y: -3 }}
         whileTap={{ scale: 0.92 }}
         className="group fixed bottom-[calc(0.75rem_+_env(safe-area-inset-bottom)_+_3.5rem)] right-[calc(0.5rem_+_env(safe-area-inset-right))] z-50 sm:bottom-[calc(1.5rem_+_env(safe-area-inset-bottom)_+_5rem)] sm:right-[calc(1.5rem_+_env(safe-area-inset-right))]"
-        aria-label="AI Chat Support"
+        aria-label={t("chat.askMe")}
+        title={t("chat.askMe")}
+        aria-expanded={open}
       >
         {/* Orbiting ring */}
         <motion.span
@@ -180,7 +182,7 @@ export default function AIChatWidget() {
               animate={{ rotate: 0, scale: 1, opacity: 1 }}
               exit={{ rotate: 90, scale: 0.5, opacity: 0 }}
               transition={{ duration: 0.2 }}
-               className="relative flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent shadow-[0_4px_25px_hsl(var(--primary)/0.4)] sm:h-16 sm:w-16"
+               className="relative flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-primary to-accent shadow-[0_4px_25px_hsl(var(--primary)/0.4)]"
             >
               <X size={24} strokeWidth={2.5} className="text-primary-foreground" />
             </motion.div>
@@ -191,7 +193,7 @@ export default function AIChatWidget() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.5, opacity: 0 }}
               transition={{ duration: 0.25 }}
-               className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-primary/30 bg-background shadow-[0_4px_25px_hsl(var(--primary)/0.3)] transition-colors group-hover:border-primary/60 sm:h-16 sm:w-16"
+               className="relative h-11 w-11 overflow-hidden rounded-full border-2 border-primary/30 bg-background shadow-[0_4px_25px_hsl(var(--primary)/0.3)] transition-colors group-hover:border-primary/60"
             >
               <motion.img
                 src={aiBotIcon}
@@ -208,19 +210,6 @@ export default function AIChatWidget() {
           )}
         </AnimatePresence>
 
-        {/* Tooltip */}
-        {!open && (
-          <motion.div
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 2.5 }}
-            className="absolute right-full mr-3 top-1/2 hidden -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border bg-card px-3 py-2 text-xs font-medium text-foreground shadow-lg pointer-events-none sm:flex"
-          >
-            <Sparkles size={12} className="text-primary" />
-            {t("chat.askMe")}
-            <span className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-0 h-0 border-l-[6px] border-l-card border-y-[5px] border-y-transparent" />
-          </motion.div>
-        )}
       </motion.button>
 
       {/* Chat Panel */}
